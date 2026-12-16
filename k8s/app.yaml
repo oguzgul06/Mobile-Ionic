@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mobile-ionic
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: mobile-ionic }
+  template:
+    metadata:
+      labels: { app: mobile-ionic }
+    spec:
+      containers:
+        - name: web
+          image: mobile-ionic:local
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet: { path: /, port: 8080 }
+          livenessProbe:
+            httpGet: { path: /, port: 8080 }
+          resources:
+            requests: { cpu: 25m, memory: 32Mi }
+            limits: { cpu: 200m, memory: 128Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mobile-ionic
+spec:
+  selector: { app: mobile-ionic }
+  ports:
+    - port: 80
+      targetPort: 8080
