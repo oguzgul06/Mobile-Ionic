@@ -43,3 +43,26 @@ jobs:
           tags: |
             ghcr.io/oguzgul06/mobile-ionic:latest
             ghcr.io/oguzgul06/mobile-ionic:${{ github.sha }}
+
+  apk:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: npm ci
+      - run: npm run build
+      - run: npx cap sync android
+      - run: ./gradlew assembleDebug
+        working-directory: android
+      - uses: actions/upload-artifact@v7
+        with:
+          name: mobile-ionic-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk

@@ -12,7 +12,7 @@ spec:
     spec:
       containers:
         - name: web
-          image: mobile-ionic:local
+          image: ghcr.io/oguzgul06/mobile-ionic:latest
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080
